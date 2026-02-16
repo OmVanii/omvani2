@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import spiritual fonts from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Spiritual color variables */
+    --saffron: 22.2 89% 52.2%;
+    --sacred-orange: 20 91% 53%;
+    --divine-gold: 38 92% 50%;
+    --sacred-red: 0 84% 60%;
+    --spiritual-cream: 39 77% 83%;
+    
+    /* Background gradients */
+    --gradient-spiritual: linear-gradient(135deg, #ff9933 0%, #ff6b35 50%, #f7931e 100%);
+    --gradient-divine: linear-gradient(180deg, #fff8f0 0%, #fef3c7 100%);
+    
+    /* Shadows */
+    --shadow-spiritual: 0 4px 20px rgba(249, 115, 22, 0.25);
+    --shadow-glow: 0 0 30px rgba(249, 115, 22, 0.4);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-saffron-50 via-sacred-50 to-divine-50 text-gray-900;
+    font-family: 'Crimson Pro', serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', serif;
+  }
+
+  /* Hindi/Devanagari text styling */
+  .text-hindi {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-saffron-50;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-saffron-400 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-saffron-500;
+  }
+}
+
+@layer components {
+  /* Spiritual button styles */
+  .btn-primary {
+    @apply bg-gradient-spiritual text-white font-semibold px-6 py-3 rounded-lg 
+           shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300
+           hover:brightness-110;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-saffron-600 font-semibold px-6 py-3 rounded-lg 
+           border-2 border-saffron-400 hover:bg-saffron-50 
+           transform hover:scale-105 transition-all duration-300;
+  }
+
+  .btn-ghost {
+    @apply text-saffron-600 font-semibold px-4 py-2 rounded-lg 
+           hover:bg-saffron-50 transition-all duration-300;
+  }
+
+  /* Spiritual card styles */
+  .card-spiritual {
+    @apply bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg 
+           border border-saffron-100 p-6 
+           hover:shadow-xl hover:border-saffron-200 
+           transition-all duration-300;
+  }
+
+  .card-feature {
+    @apply bg-gradient-to-br from-white to-saffron-50 
+           rounded-2xl shadow-lg border border-saffron-200 p-8
+           hover:shadow-2xl hover:scale-105 
+           transition-all duration-500 cursor-pointer;
+  }
+
+  /* Om symbol decoration */
+  .om-decoration {
+    position: relative;
+  }
+
+  .om-decoration::before {
+    content: 'ॐ';
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.05;
+    color: #f97316;
+    pointer-events: none;
+  }
+
+  /* Glowing effect for important elements */
+  .glow-spiritual {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  /* Floating animation for icons */
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Gradient text */
+  .text-gradient-spiritual {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-saffron-500 via-sacred-500 to-divine-500;
+  }
+
+  /* Input styles */
+  .input-spiritual {
+    @apply w-full px-4 py-3 rounded-lg border-2 border-saffron-200 
+           focus:border-saffron-400 focus:ring-2 focus:ring-saffron-200 
+           outline-none transition-all duration-300 bg-white/50 backdrop-blur-sm;
+  }
+
+  /* Textarea styles */
+  .textarea-spiritual {
+    @apply w-full px-4 py-3 rounded-lg border-2 border-saffron-200 
+           focus:border-saffron-400 focus:ring-2 focus:ring-saffron-200 
+           outline-none transition-all duration-300 bg-white/50 backdrop-blur-sm
+           resize-none min-h-[120px];
+  }
+
+  /* Loading spinner */
+  .spinner {
+    @apply animate-spin rounded-full border-4 border-saffron-200 border-t-saffron-600;
+  }
+
+  /* Pulse effect for active states */
+  .pulse-spiritual {
+    animation: pulse-spiritual 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-spiritual {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: .7;
+    }
+  }
+}
+
+@layer utilities {
+  /* Text shadows for spiritual effect */
+  .text-shadow-spiritual {
+    text-shadow: 2px 2px 4px rgba(249, 115, 22, 0.3);
+  }
+
+  .text-shadow-glow {
+    text-shadow: 0 0 10px rgba(249, 115, 22, 0.5);
+  }
+
+  /* Background patterns */
+  .bg-om-pattern {
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(249, 115, 22, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
+  }
+}
+
+/* Animations for page transitions */
+.page-enter {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.page-slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+/* Disclaimer box styling */
+.disclaimer-box {
+  @apply bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg 
+         text-amber-900 text-sm italic;
+}
+
+/* Chat message styles */
+.chat-message {
+  @apply p-4 rounded-lg mb-3 max-w-[80%] animate-slide-up;
+}
+
+.chat-message-user {
+  @apply bg-saffron-100 ml-auto text-right;
+}
+
+.chat-message-assistant {
+  @apply bg-white border border-saffron-100 mr-auto;
+}
+
+/* Scripture reference styling */
+.scripture-reference {
+  @apply bg-gradient-to-r from-divine-50 to-sacred-50 
+         border-l-4 border-divine-500 p-4 rounded-r-lg my-3
+         text-sm;
+}
+
+.scripture-reference .shloka {
+  @apply text-lg text-hindi font-semibold text-gray-800 mb-2;
+}
+
+.scripture-reference .translation {
+  @apply text-gray-600 italic;
+}
+
+.scripture-reference .source {
+  @apply text-xs text-gray-500 mt-2 font-medium;
+}
